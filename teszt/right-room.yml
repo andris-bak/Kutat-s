@@ -1,0 +1,13 @@
+id: right-room
+title: Jobb szoba
+contents:
+  - text: A szoba ures es hideg.
+presentation:
+  layout: default
+choices:
+  - id: leave
+    text: Kimesz
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: ending-bad
