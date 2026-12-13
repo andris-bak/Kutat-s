@@ -19,6 +19,9 @@ class T(unittest.TestCase):
     def test_duplicate(self):
         r = check_module(F / "invalid_dup_id")
         self.assertTrue(any("Duplikalt" in i["message"] for i in r["issues"]))
+    def test_bad_path(self):
+        r = check_module(F / "nincs-ilyen")
+        self.assertEqual(r["issues"][0]["errorType"], "path")
 
 if __name__ == "__main__":
     unittest.main()

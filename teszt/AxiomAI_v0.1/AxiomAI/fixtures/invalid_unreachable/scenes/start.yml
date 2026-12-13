@@ -1,0 +1,19 @@
+id: start
+title: Kezdet
+contents:
+  - text: Egy koszos folyoso vegen allsz.
+presentation:
+  layout: default
+choices:
+  - id: left
+    text: Balra
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: left-room
+  - id: right
+    text: Jobbra
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: right-room

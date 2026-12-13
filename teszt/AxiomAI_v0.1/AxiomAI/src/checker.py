@@ -11,7 +11,6 @@ def diag(error_type, severity, source_file, entity_id, message, **extra):
     return d
 
 def collect_targets(actions):
-    """go-to-scene celok, beagyazott 'multiple' akciocsoportokkal egyutt."""
     out = []
     for a in actions or []:
         if not isinstance(a, dict):
@@ -23,13 +22,23 @@ def collect_targets(actions):
             out += collect_targets(args.get("actions"))
     return out
 
+def empty(module_dir, issues):
+    return {"module": str(module_dir), "startScene": None, "sceneCount": 0,
+            "endingCandidates": [], "reachableEndings": [], "issues": issues}
+
 def check_module(module_dir):
     module_dir = Path(module_dir)
     issues, scenes, edges = [], {}, {}
+    if not module_dir.is_dir():
+        return empty(module_dir, [diag("path", "error", str(module_dir), None,
+            "A megadott mappa nem letezik. Masold ki az utvonalat az Explorerbol, idezojelek kozott.")])
     mfile = module_dir / "module.yml"
+    if not mfile.is_file():
+        return empty(module_dir, [diag("path", "error", str(module_dir), None,
+            "A mappaban nincs module.yml - nem modulmappa.")])
     start = None
     try:
-        start = (yaml.safe_load(mfile.read_text(encoding="utf-8")) or {}).get("startScene")
+        start = (yaml.safe_load(mfile.read_text(encoding="utf-8-sig")) or {}).get("startScene")
     except Exception as e:
         issues.append(diag("syntax", "error", "module.yml", None, f"module.yml nem olvashato: {e}"))
     if not start:
@@ -38,7 +47,7 @@ def check_module(module_dir):
     for f in sorted((module_dir / "scenes").glob("*.yml")):
         name = f"scenes/{f.name}"
         try:
-            data = yaml.safe_load(f.read_text(encoding="utf-8"))
+            data = yaml.safe_load(f.read_text(encoding="utf-8-sig"))
         except yaml.YAMLError as e:
             issues.append(diag("syntax", "error", name, None, f"Ervenytelen YAML: {e}"))
             continue
@@ -51,8 +60,6 @@ def check_module(module_dir):
                 f"Duplikalt jelenetazonosito (mar: {scenes[sid]['file']})."))
             continue
         scenes[sid] = {"file": name, "data": data}
-        if not data.get("choices"):
-            pass
         targets = []
         for ch in data.get("choices") or []:
             targets += [(ch.get("id"), t) for t in collect_targets(ch.get("actions"))]
@@ -68,7 +75,6 @@ def check_module(module_dir):
                 issues.append(diag("reference", "error", scenes[sid]["file"], sid,
                     f"A '{choice_id}' valasztas nem letezo jelenetre ('{t}') mutat.",
                     violatedProperty="go-to-scene.sceneId letezik"))
-
     reach = set()
     if start in ids:
         stack = [start]
@@ -88,6 +94,9 @@ def check_module(module_dir):
             "issues": issues}
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print('Hasznalat: py src/checker.py "modulmappa"  (szokozos utvonalat idezojelbe tegyel)')
+        sys.exit(2)
     rep = check_module(sys.argv[1])
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     sys.exit(1 if any(i["severity"] == "error" for i in rep["issues"]) else 0)

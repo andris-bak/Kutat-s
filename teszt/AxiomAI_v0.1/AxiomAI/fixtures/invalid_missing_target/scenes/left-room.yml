@@ -1,0 +1,13 @@
+id: left-room
+title: Bal szoba
+contents:
+  - text: Konyv.
+presentation:
+  layout: default
+choices:
+  - id: read
+    text: Elolvasod
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: ending-gooood
