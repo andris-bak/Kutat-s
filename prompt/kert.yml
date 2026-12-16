@@ -1,0 +1,19 @@
+id: kert
+title: A torony mögötti kert
+contents:
+  - text: A torony háta mögött elvadult kert terül el. Egy kőmedence áll a közepén, mellette pedig egy rozsdás kapu vezet a föld alatti folyosóra. A szél megmozgatja a magas füveket.
+presentation:
+  layout: default
+choices:
+  - id: medence
+    text: Megvizsgálom a kőmedencét.
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: ending-good
+  - id: kapu
+    text: Belépek a rozsdás kapun.
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: ending-bad

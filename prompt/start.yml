@@ -1,0 +1,19 @@
+id: start
+title: A torony kapuja
+contents:
+  - text: A bozótos domboldalon egy régi kőtorony áll. A kapuja résnyire nyitva van, az ablakai sötéten merednek rád. A levegőben por és nedves kő szaga terjeng.
+presentation:
+  layout: default
+choices:
+  - id: bejarat
+    text: Belépek a toronyba.
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: terem
+  - id: kornyek
+    text: Körbejárom az épületet.
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: kert

@@ -1,0 +1,19 @@
+id: terem
+title: A félhomályos terem
+contents:
+  - text: Odabent egy üres terem fogad. A falakon régi freskók halvány körvonalai látszanak, a padló közepén pedig egy repedezett kőasztal áll. Az egyik sarokban keskeny lépcső vezet felfelé, a másikban egy vasajtó.
+presentation:
+  layout: default
+choices:
+  - id: lepcso
+    text: Felmegyek a lépcsőn.
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: ending-good
+  - id: vasajto
+    text: Kinyitom a vasajtót.
+    actions:
+      - action: go-to-scene
+        arguments:
+          sceneId: ending-bad
